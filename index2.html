@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="index2.css"/>
+<title>Warung Nusantara</title>
+
+</head>
+
+<script>
+
+let cart = [];
+
+function addToCart(name, price){
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart(){
+    document.getElementById("cartCount").innerText = cart.length;
+}
+
+document.getElementById("cartBtn").addEventListener("click", function(){
+    let list = "Keranjang Belanja:\n\n";
+
+    cart.forEach((item, index) => {
+        list += (index+1) + ". " + item.name + " - RM " + item.price + "\n";
+    });
+
+    if(cart.length === 0){
+        alert("Keranjang masih kosong");
+    }else{
+        alert(list);
+    }
+});
+
+</script>
+
+<!-- keranjang belanja selesai -->
+<body>
+
+<!-- NAVBAR -->
+<header>
+<nav>
+
+<div class="logo">Warung Nusantara</div>
+<!-- keranjang -->
+
+    <!-- keranjang -->
+</div>
+<ul class="menu" id="menu">
+<li><a href="index.html">Home</a></li>
+<li><a href="index3.html">pesanan</a></li>
+<li><a href="index.php">register</a></li>
+<li><a href="simpan.html">simpan</a></li>
+</ul>
+<!-- drak mode -->
+
+
+<!-- drak mode selesai -->
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="hero-content">
+<h1>Makanan Enak & Murah</h1>
+
+<p>Nikmati berbagai makanan khas Indonesia dengan rasa terbaik.</p>
+
+<a href="index3.html" class="btn">Pesan Sekarang</a>
+
+</div>
+
+</section>
+
+<!-- MENU -->
+<h2 class="section-title">Menu Favorit</h2>
+
+<section class="gallery">
+
+<div class="card">
+<img src="pasar.jpg">
+<div class="card-content">
+<h3>Nasi Goreng</h3>
+<p>Nasi goreng spesial pedas.</p>
+<p>kami menjaga kwalitas</p>
+<div class="price">RM 8</div>
+</div>
+</div>
+
+<div class="card">
+<img src="laptop.jpg">
+<div class="card-content">
+<h3>Mie Ayam</h3>
+<p>Mie ayam gurih dan lezat.</p>
+<div class="price">RM 7</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1000">
+<div class="card-content">
+<h3>Sate Ayam</h3>
+<p>Sate ayam dengan bumbu kacang.</p>
+<div class="price">RM 10</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1000">
+<div class="card-content">
+<h3>Burger Jumbo</h3>
+<p>Burger daging tebal dan juicy.</p>
+<div class="price">RM 12</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1000">
+<div class="card-content">
+<h3>Salad Segar</h3>
+<p>Sayuran sehat dan fresh.</p>
+<div class="price">RM 9</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000">
+<div class="card-content">
+<h3>Paket Komplit</h3>
+<p>Makanan lengkap dan hemat.</p>
+<div class="price">RM 15</div>
+</div>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+<h2 class="section-title">Tentang Kami</h2>
+<p>
+Warung Nusantara menyediakan makanan berkualitas dengan harga terjangkau.
+Cocok untuk keluarga, teman, dan semua pecinta kuliner.
+</p>
+<div class="social">
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+        <a href="https://tiktok.com" target="_blank">tiktok</a>
+        
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Warung Nusantara | Semua Hak Dilindungi</p>
+</footer>
+
+<script>
+
+const hamburger = document.getElementById("hamburger");
+const menu = document.getElementById("menu");
+
+hamburger.addEventListener("click", () => {
+    menu.classList.toggle("active");
+});
+
+/* klik luar menu = tutup */
+document.addEventListener("click", function(e){
+
+if(
+!hamburger.contains(e.target) &&
+!menu.contains(e.target)
+){
+menu.classList.remove("active");
+}
+
+});
+
+</script>
+
+</body>
+</html>

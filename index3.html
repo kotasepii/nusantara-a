@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+ 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart Checkout WA</title>
+<link rel="stylesheet"href="index3.css"/>
+</head>
+
+
+
+<body>
+ 
+
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+  <a href="index2.html" class="left">🏠 Home</a></a>
+ 
+
+
+<div class="right cart-nav" onclick="openCart()" style="cursor:pointer;">
+🛒 Keranjang :
+<span id="cartCount">0</span>
+</div>
+
+
+
+</nav>
+
+<!-- MENU -->
+<section class="gallery">
+
+<!-- CARD 1 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000">
+
+<div class="card-content">
+<h3>Nasi Goreng</h3>
+<p>Nasi goreng spesial pedas.</p>
+
+<div class="price">RM 8</div>
+
+<div class="buy-box">
+<button onclick="kurang('qty1')">-</button>
+<div class="qty" id="qty1">0</div>
+<button onclick="tambah('qty1')">+</button>
+</div>
+
+<button class="add-cart"
+onclick="addToCart('Nasi Goreng',8,'qty1')">
+Tambah Keranjang
+</button>
+
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=1000">
+
+<div class="card-content">
+<h3>Mie Ayam</h3>
+<p>Mie ayam gurih dan lezat.</p>
+
+<div class="price">RM 7</div>
+
+<div class="buy-box">
+<button onclick="kurang('qty2')">-</button>
+<div class="qty" id="qty2">0</div>
+<button onclick="tambah('qty2')">+</button>
+</div>
+
+<button class="add-cart"
+onclick="addToCart('Mie Ayam',7,'qty2')">
+Tambah Keranjang
+</button>
+
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1000">
+
+<div class="card-content">
+<h3>Burger Jumbo</h3>
+<p>Burger daging tebal dan juicy.</p>
+
+<div class="price">RM 12</div>
+
+<div class="buy-box">
+<button onclick="kurang('qty3')">-</button>
+<div class="qty" id="qty3">0</div>
+<button onclick="tambah('qty3')">+</button>
+</div>
+
+<button class="add-cart"
+onclick="addToCart('Burger Jumbo',12,'qty3')">
+Tambah Keranjang
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- MODAL KERANJANG -->
+<div id="cartModal" class="modal">
+
+  <div class="modal-content">
+
+    <h2>Keranjang Belanja</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+      Total : RM <span id="total">0</span>
+    </div>
+
+    <select id="payment">
+      <option value="">Pilih Metode Pembayaran</option>
+      <option value="COD">COD</option>
+      <option value="QRIS">QR</option>
+      <option value="Transfer Bank">Transfer Bank</option>
+    </select>
+<div id="qrisBox" style="display:none;">
+    <h3>Scan QRIS</h3>
+    <img src="qr.jpeg" width="250">
+</div>
+    <button class="checkout" onclick="checkoutWA(60111168463)">
+      Checkout WhatsApp
+    </button>
+
+    <button onclick="closeCart()" class="btn-close">
+  Tutup
+</button>
+
+  </div>
+
+</div>
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Warung Nusantara | Semua Hak Dilindungi</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+/* OPEN / CLOSE MODAL */
+function openCart(){
+  document.getElementById("cartModal").style.display = "flex";
+  updateCart();
+}
+
+function closeCart(){
+  document.getElementById("cartModal").style.display = "none";
+}
+
+/* TAMBAH QTY */
+function tambah(id){
+  let qty = document.getElementById(id);
+  qty.innerText = parseInt(qty.innerText) + 1;
+}
+
+/* KURANG QTY */
+function kurang(id){
+  let qty = document.getElementById(id);
+  if(parseInt(qty.innerText) > 0){
+    qty.innerText = parseInt(qty.innerText) - 1;
+  }
+}
+
+/* ADD CART */
+function addToCart(name, price, qtyId){
+
+  let qty = parseInt(document.getElementById(qtyId).innerText);
+
+  if(qty <= 0){
+    alert("Jumlah item kosong");
+    return;
+  }
+
+  cart.push({
+    name:name,
+    price:price,
+    qty:qty
+  });
+
+  total += price * qty;
+
+  updateCart();
+
+  document.getElementById(qtyId).innerText = 0;
+}
+
+/* UPDATE CART */
+function updateCart(){
+
+  let cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+
+  let count = 0;
+
+  cart.forEach((item,index)=>{
+    count += item.qty;
+
+    cartItems.innerHTML += `
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+        <div>
+          <b>${item.name}</b><br>
+          ${item.qty} x RM ${item.price}
+        </div>
+
+        <div>
+          RM ${item.qty * item.price}<br><br>
+          <button class="btn-delete" onclick="removeItem(${index})">
+            Hapus
+           </button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("cartCount").innerText = count;
+  document.getElementById("total").innerText = total;
+  
+}
+
+/* REMOVE ITEM */
+function removeItem(index){
+  total -= cart[index].price * cart[index].qty;
+  cart.splice(index,1);
+  updateCart();
+}
+
+/* CHECKOUT WA */
+function checkoutWA(){
+
+  if(cart.length == 0){
+    alert("Keranjang kosong");
+    return;
+  }
+
+  let payment = document.getElementById("payment").value;
+
+  if(payment == ""){
+    alert("Pilih metode pembayaran");
+    return;
+  }
+
+  let pesan = "Halo saya ingin pesan:\n\n";
+  
+
+  cart.forEach((item,index)=>{
+    pesan += (index+1)+". "+item.name+" x "+item.qty+" = RM "+(item.qty*item.price)+"\n";
+  });
+
+  pesan += "\nTotal : RM "+total;
+  pesan += "\nMetode : "+payment;
+
+  let nomorWA = "6011115244";
+
+  let url = "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan);
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
